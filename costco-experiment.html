@@ -5,30 +5,97 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Costco Experiment | Tinkering Everything</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f2e8;color:#202020;font:16px/1.6 Arial,sans-serif}main,header,footer{max-width:1000px;margin:auto;padding:24px}header{border-bottom:1px solid;display:flex;justify-content:space-between;gap:16px}a{color:inherit}header a{font-weight:bold;text-decoration:none}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05;letter-spacing:-.035em}h1{font-size:clamp(44px,8vw,82px);margin:24px 0}h2{font-size:36px}p{max-width:740px}.hero{padding:28px 0}.lead{font-size:20px}.panel{border:1px solid;padding:24px;background:#c7d4ee;margin:20px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0}.metric{border-top:1px solid;padding-top:12px}.metric strong{display:block;font-size:clamp(23px,4vw,36px);letter-spacing:-1px}.metric small{display:block}input[type=range]{width:100%;accent-color:#202020;cursor:pointer}.scale{display:flex;justify-content:space-between;font-size:12px}.track{height:14px;background:#f5f2e8;position:relative;margin:8px 0 16px}.bar{height:100%;width:100%;background:#202020;transition:width .15s}.loss{color:#8b2525}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 0;border-bottom:1px solid #b9b5aa}td{text-align:right}.note{font-size:13px;color:#454545}footer{border-top:1px solid;font-size:12px}button{background:#e1ec70;border:1px solid;padding:10px 16px;cursor:pointer;font-weight:bold}@media(max-width:600px){.metrics{grid-template-columns:1fr}.panel{padding:18px}header{flex-wrap:wrap}}
+
+:root { --paper: #f5f2e8; --ink: #202020; --blue: #485696; --pale: #e5eaf5; --line: #a6afc3; --accent: #e1ec70; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Arial, sans-serif; }
+main, header, footer { max-width: 1100px; margin: 0 auto; padding: 24px 32px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--ink); }
+a { color: inherit; } header a { font-size: 20px; font-weight: 800; letter-spacing: -.6px; text-decoration: none; }
+.eyebrow { font-size: 11px; letter-spacing: 1.7px; text-transform: uppercase; font-weight: 700; margin: 0 0 12px; }
+h1, h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.08; letter-spacing: -.035em; }
+h1 { font-size: clamp(40px, 6.8vw, 76px); margin: 18px 0 22px; max-width: 920px; }
+h2 { font-size: clamp(28px, 4vw, 39px); margin: 8px 0 20px; }
+p { max-width: 760px; margin: 12px 0; }
+.hero { padding: 28px 0 22px; } .lead { font-size: 20px; }
+#data-status { padding: 12px 16px; background: #e9ecdf; border-left: 4px solid #526b45; max-width: none; margin: 0 0 16px; overflow-wrap: anywhere; }
+#data-status.error { background: #f4e1dc; border-color: #9c3028; }
+.panel { display: block; width: 100%; background: var(--pale); border: 1px solid var(--blue); padding: 30px; margin: 0 0 36px; }
+.panel .eyebrow { color: var(--blue); }
+.discount-label { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 22px 0 10px; }
+#pct { color: var(--blue); font-size: 30px; font-variant-numeric: tabular-nums; }
+input[type=range] { display: block; width: 100%; margin: 12px 0 0; accent-color: var(--blue); cursor: pointer; }
+input:disabled, button:disabled { cursor: not-allowed; opacity: .6; }
+.scale { display: flex; justify-content: space-between; font-size: 12px; margin-top: 6px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin: 24px 0 18px; }
+.metric { background: var(--paper); border: 1px solid var(--line); padding: 16px; min-width: 0; }
+.metric small { display: block; font-size: 13px; line-height: 1.4; }
+.metric strong { display: block; margin-top: 8px; font-size: clamp(21px,3vw,34px); line-height: 1.2; letter-spacing: -.7px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#insight { font-size: 15px; margin: 12px 0 22px; min-height: 24px; }
+.track-label { display: block; font-size: 13px; font-weight: 700; }
+.track { height: 12px; background: #c8d0e1; margin: 9px 0 20px; overflow: hidden; border-radius: 3px; }
+.bar { height: 100%; width: 0; background: var(--blue); transition: width .15s; }
+.loss { color: #9c3028; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+button { background: var(--accent); color: var(--ink); border: 1px solid var(--ink); padding: 11px 16px; font: 700 14px Arial,sans-serif; cursor: pointer; }
+button.secondary { background: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+main > section:not(.hero):not(.panel) { border-top: 1px solid #a6a397; padding: 28px 0; }
+table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 11px 4px; border-bottom: 1px solid #b9b5aa; } td { text-align: right; font-variant-numeric: tabular-nums; } th { font-weight: 500; }
+.note { font-size: 13px; color: #454545; } footer { border-top: 1px solid; font-size: 12px; }
+@media (max-width: 680px) { main,header,footer { padding: 20px; } header { flex-wrap: wrap; } .metrics { grid-template-columns: 1fr; } .panel { padding: 18px; } .hero { padding: 20px 0; } }
 </style>
 </head>
 <body>
 <header><a href="index.html">tinkering everything.</a><span class="eyebrow">Investigation 001</span></header>
 <main>
-<section class="hero"><p class="eyebrow">Corporate rabbit holes / pricing economics</p><h1>How much cheaper could Costco be?</h1><p class="lead">Imagine Costco cuts every merchandise price. How far could it go before its operating profit disappears?</p><p>Using the company's fiscal 2026 results, we can stress-test its pricing model. This is a hypothetical experiment, not a prediction of Costco's pricing decisions.</p></section>
-<section class="panel"><p class="eyebrow">The pricing experiment</p><h2>You're in charge of pricing.</h2><label for="discount">Across-the-board reduction in net sales prices: <strong id="pct">2.00%</strong></label><input type="range" id="discount" min="0" max="12" step="0.01" value="2"><div class="scale"><span>0%</span><span>12%</span></div><div class="metrics" aria-live="polite"><div class="metric"><small>Annual operating profit / loss</small><strong id="profit"></strong></div><div class="metric"><small>Annual customer savings</small><strong id="savings"></strong></div><div class="metric"><small>A hypothetical $200 basket</small><strong id="basket"></strong></div></div><p id="insight" role="status"></p><label>Operating profit remaining (relative to reported profit)</label><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><button id="reset" type="button">Reset to reported results</button></section>
-<section><h2>The evidence.</h2><p>Costco's consolidated fiscal year ended August 30, 2026. All figures in US dollars.</p><table><tbody><tr><th scope="row">Net sales</th><td>$297.247bn</td></tr><tr><th scope="row">Membership fees</th><td>$5.907bn</td></tr><tr><th scope="row">Merchandise costs</th><td>$264.279bn</td></tr><tr><th scope="row">Selling, general &amp; administrative costs</th><td>$27.190bn</td></tr><tr><th scope="row">Operating income</th><td>$11.685bn</td></tr></tbody></table><p>Membership fees help support the low-price business model, but they do not cover all operating expenses. At unchanged volume and costs, the theoretical operating break-even price reduction is <strong id="breakeven">3.93%</strong>.</p><p>That is not the same as a sustainable long-term discount: a company also needs to finance investment, service debt and absorb unexpected costs.</p></section>
-<section><h2>Method &amp; sources.</h2><p>Annual modeled operating income = reported operating income − (net sales × discount rate). Annual customer savings = net sales × discount rate. All prices, sales volumes, membership revenue and costs other than the specified price reduction are held constant. The model uses consolidated net sales, including non-grocery merchandise and gasoline, and is not a grocery-only analysis. It ignores changes in demand, taxes, interest, membership behavior and supplier terms. The $200 basket is illustrative, not observed pricing.</p><p class="note">Source: <a href="https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm">Costco FY2026 Form 10-K</a> and <a href="https://investor.costco.com/news/news-details/2026/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2026-Operating-Results/default.aspx">FY2026 earnings release</a>. Manually entered annual snapshot; not a live data feed.</p></section>
+<section class="hero"><p class="eyebrow">Corporate rabbit holes / pricing economics</p><h1>How much cheaper could Costco be?</h1><p class="lead">Imagine Costco cuts every merchandise price. How far could it go before its operating profit disappears?</p><p>Using the company's latest successfully imported annual results, we can stress-test its pricing model. This is a hypothetical experiment, not a prediction of Costco's pricing decisions.</p></section>
+<p class="note" id="data-status" role="status">Loading annual financial data…</p><section class="panel"><p class="eyebrow">The pricing experiment</p><h2>You're in charge of pricing.</h2><label class="discount-label" for="discount">Across-the-board reduction in net sales prices: <strong id="pct">2.00%</strong></label><input type="range" id="discount" min="0" max="12" step="0.01" value="2" disabled><div class="scale"><span>0%</span><span>12%</span></div><div class="metrics" aria-live="polite"><div class="metric"><small>Annual operating profit / loss</small><strong id="profit">—</strong></div><div class="metric"><small>Annual customer savings</small><strong id="savings">—</strong></div><div class="metric"><small>A hypothetical $200 basket</small><strong id="basket">—</strong></div></div><p id="insight" role="status"></p><span class="track-label">Operating profit remaining (relative to reported profit)</span><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><div class="actions"><button id="break-even" type="button" disabled>Try approximate break-even discount</button><button class="secondary" id="reset" type="button" disabled>Reset to 0%</button></div></section>
+<section><h2>The evidence.</h2><p id="period">Waiting for annual data. All figures in US dollars.</p><table><tbody><tr><th scope="row">Total revenue</th><td id="total">—</td></tr><tr><th scope="row">Net sales</th><td id="sales">—</td></tr><tr><th scope="row">Membership fees</th><td id="fees">—</td></tr><tr><th scope="row">Operating income</th><td id="income">—</td></tr><tr><th scope="row">Operating margin (total revenue)</th><td id="margin">—</td></tr></tbody></table><p>At unchanged volume and costs, the theoretical operating break-even price reduction is <strong id="breakeven">—</strong>.</p><p>That is not the same as a sustainable long-term discount: a company also needs to finance investment, service debt and absorb unexpected costs.</p></section>
+<section><h2>Method &amp; sources.</h2><p>Annual modeled operating income = reported operating income − (net sales × discount rate). Annual customer savings = net sales × discount rate. All prices, sales volumes, membership revenue and costs other than the specified price reduction are held constant. The model uses consolidated net sales, including non-grocery merchandise and gasoline, and is not a grocery-only analysis. It ignores changes in demand, taxes, interest, membership behavior and supplier terms. The $200 basket is illustrative, not observed pricing.</p><p class="note">Source: <a id="filing" href="https://www.sec.gov/edgar/search/">Costco annual Form 10-K</a> and <a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json">SEC Company Facts</a>. The webpage reads a locally generated JSON snapshot; it does not call the SEC directly. Data changes when the Python script runs successfully and the new file is published.</p></section>
 </main><footer> TINKERING EVERYTHING / 2026</footer>
 <script>
-const netSales=297.247, operatingIncome=11.685;
-const discount=document.getElementById('discount');
-const breakEven=100*operatingIncome/netSales;
-function dollarsB(n){return `${n<0?'−':''}$${Math.abs(n).toFixed(2)}bn`}
-function update(){const d=Number(discount.value),s=netSales*d/100,p=operatingIncome-s;
- document.getElementById('pct').textContent=d.toFixed(2)+'%';
- const profit=document.getElementById('profit');profit.textContent=dollarsB(p);profit.classList.toggle('loss',p<0);
- document.getElementById('savings').textContent=dollarsB(s);
- document.getElementById('basket').textContent='$'+(200*(1-d/100)).toFixed(2);
- document.getElementById('breakeven').textContent=breakEven.toFixed(2)+'%';
- document.getElementById('bar').style.width=Math.max(0,p/operatingIncome*100)+'%';
- document.getElementById('insight').textContent=p<0?'At this discount, the model shows an operating loss.':`At this discount, Costco retains ${(100*p/operatingIncome).toFixed(1)}% of its reported operating profit.`;
+const el = id => document.getElementById(id);
+let netSales, operatingIncome;
+const discount = el('discount');
+function dollarsB(n, digits=2) { return `${n < 0 ? '−' : ''}$${Math.abs(n).toFixed(digits)}bn`; }
+function update() {
+  const d = Number(discount.value), s = netSales*d/100, p = operatingIncome-s;
+  el('pct').textContent = d.toFixed(2)+'%';
+  el('profit').textContent = dollarsB(p);
+  el('profit').classList.toggle('loss', p < 0);
+  el('savings').textContent = dollarsB(s);
+  el('basket').textContent = '$'+(200*(1-d/100)).toFixed(2);
+  el('bar').style.width = operatingIncome > 0 ? Math.min(100,Math.max(0,p/operatingIncome*100))+'%' : '0%';
+  el('insight').textContent = p < 0 ? 'At this discount, the model shows an operating loss.' : operatingIncome > 0 ? `At this discount, Costco retains ${(100*p/operatingIncome).toFixed(1)}% of its reported operating profit.` : 'The company reports no positive operating profit in this period.';
 }
-discount.addEventListener('input',update);document.getElementById('reset').addEventListener('click',()=>{discount.value=0;update()});update();
+async function loadData() {
+  try {
+    const response = await fetch('costco-data.json', {cache:'no-store'});
+    if (!response.ok) throw new Error('Could not load JSON');
+    const data = await response.json();
+    const numbers = [data.total_revenue,data.net_sales,data.membership_fees,data.operating_income];
+    if (!numbers.every(Number.isFinite) || data.total_revenue <= 0 || data.net_sales <= 0 || data.membership_fees < 0 || Math.abs(data.net_sales+data.membership_fees-data.total_revenue)>1000000 || !/^\d{4}-\d{2}-\d{2}$/.test(data.period_end) || !/^\d{4}-\d{2}-\d{2}$/.test(data.filing_date)) throw new Error('Incomplete or inconsistent annual data');
+    netSales = data.net_sales/1e9; operatingIncome = data.operating_income/1e9;
+    el('period').textContent = `Fiscal year ended ${data.period_end}. Filed ${data.filing_date}. All figures in US dollars.`;
+    el('total').textContent = dollarsB(data.total_revenue/1e9,3);
+    el('sales').textContent = dollarsB(netSales,3);
+    el('fees').textContent = dollarsB(data.membership_fees/1e9,3);
+    el('income').textContent = dollarsB(operatingIncome,3);
+    el('margin').textContent = (100*data.operating_income/data.total_revenue).toFixed(2)+'%';
+    el('breakeven').textContent = operatingIncome > 0 ? (100*operatingIncome/netSales).toFixed(2)+'%' : '0% (no positive operating profit)';
+    if (typeof data.filing_url==='string' && data.filing_url.startsWith('https://www.sec.gov/Archives/edgar/data/909832/')) el('filing').href = data.filing_url;
+    el('data-status').textContent = `SEC annual data loaded • Filing date: ${data.filing_date}`;
+    discount.disabled = false; el('reset').disabled = false; const threshold = 100*operatingIncome/netSales; el('break-even').disabled = !(threshold > 0 && threshold <= Number(discount.max)); update();
+  } catch(error) {
+    el('data-status').classList.add('error');
+    el('data-status').textContent = 'Data unavailable. Run the updated fetch_costco.py and open this page through Live Server.';
+    el('insight').textContent = 'Calculator disabled until validated financial data is loaded.';
+    console.error(error);
+  }
+}
+discount.addEventListener('input', update);
+el('reset').addEventListener('click',()=>{discount.value=0;update()});
+el('break-even').addEventListener('click',()=>{discount.value=(100*operatingIncome/netSales).toFixed(2);update()});
+loadData();
 </script></body></html>

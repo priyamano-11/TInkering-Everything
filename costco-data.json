@@ -1,0 +1,17 @@
+{
+    "company": "Costco Wholesale Corporation",
+    "ticker": "COST",
+    "currency": "USD",
+    "period_end": "2026-08-30",
+    "filing_date": "2026-10-07",
+    "accession_number": "0000909832-26-000093",
+    "total_revenue": 303154000000,
+    "net_sales": 297247000000,
+    "membership_fees": 5907000000,
+    "operating_income": 11685000000,
+    "operating_margin_percent": 3.85,
+    "break_even_discount_percent": 3.9311,
+    "source": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json",
+    "filing_url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+    "xbrl_source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830_htm.xml"
+}
