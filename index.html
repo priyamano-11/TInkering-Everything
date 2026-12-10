@@ -1,187 +1,110 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Exploring business, technology and everyday life through data, AI and interactive experiments.">
-    <title>Tinkering Everything</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Data &amp; Detours is an independent digital experimentation studio exploring business, data, technology and human curiosity.">
+    <meta name="theme-color" content="#f5f2e8">
+    <title>Data &amp; Detours | An independent digital studio</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-    <header>
-        <a class="logo" href="index.html">tinkering everything.</a>
-        <nav>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="logo" href="index.html" aria-label="Data and Detours home">Data &amp; Detours<span>.</span></a>
+        <nav aria-label="Main navigation">
             <a href="#experiments">Experiments</a>
             <a href="#about">About</a>
         </nav>
     </header>
-
-    <main>
-        <section class="hero">
-            <p class="eyebrow">An experiment in everything — Est. 2026</p>
-
-            <h1>What if we looked at things a little <em>differently?</em></h1>
-
-            <p class="intro">
-                A collection of rabbit holes, unconventional questions
-                and experiments brought to life through data, code
-                and artificial intelligence.
-            </p>
-
-            <a class="button" href="#experiments">
-                
-                Explore the experiments &#8599;
-            </a>
+    <main id="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <p class="eyebrow">An independent digital studio</p>
+            <h1 id="hero-title">What if we looked at things a little <em>differently?</em></h1>
+            <p class="intro">A collection of rabbit holes, unconventional questions and experiments brought to life through data, code and artificial intelligence.</p>
+            <a class="hero-link" href="#experiments">Explore the experiments <span aria-hidden="true">↓</span></a>
         </section>
-
-        <section id="experiments">
+        <section id="experiments" aria-labelledby="experiments-title">
             <div class="section-heading">
-                <h2>The experiments.</h2>
-                <span>VOL. 01 / 2026</span>
+                <h2 id="experiments-title">The experiments.</h2>
+                <span>Vol. 01 / 2026</span>
             </div>
-
             <div class="project-grid">
-
                 <article class="project blue">
                     <p class="eyebrow">001 / Business intelligence</p>
-                    <div class="symbol">↗</div>
+                    <div class="symbol" aria-hidden="true">↗</div>
                     <h3>Corporate Rabbit Holes</h3>
-                    <p>
-                        How much cheaper could Costco be before
-                        its operating profit disappears?
-                        An interactive financial experiment.
-                    </p>
-                    <a class="button" href="costco-experiment.html">
-                        Explore the investigation &#8599;
-                    </a>
-                    <br>
-                    <span class="status">Published</span>
+                    <p class="project-description">How much cheaper could Costco be before its operating profit disappears? Explore the numbers and test your own scenarios.</p>
+                    <div class="project-actions">
+                        <a class="button" href="costco-experiment.html">Explore the investigation <span aria-hidden="true">↗</span></a>
+                        <span class="status">Published</span>
+                    </div>
                 </article>
-
-
-<article class="project peach">
-    <p class="eyebrow">002 / Investigative data</p>
-    <div class="symbol">⌂</div>
-    <h3>Apartment Autopsy</h3>
-    <p>
-        What is your New York apartment hiding from you?
-        Investigate real housing violations before
-        signing your next lease.
-    </p>
-    <a class="button" href="apartment-autopsy.html">
-        Investigate a building &#8599;
-    </a>
-    <br>
-    <span class="status">Published</span>
-</article>
-
-
-                
-<article class="project cream">
-    <p class="eyebrow">003 / Digital rights</p>
-    <div class="symbol">§</div>
-    <h3>The Fine Print</h3>
-    <p>
-        What did you actually agree to?
-        An automated intelligence tool tracking
-        changes to technology companies' policies.
-    </p>
-    <a class="button" href="the-fine-print.html">
-        Explore policy changes &#8599;
-    </a>
-    <br>
-    <span class="status">Published</span>
-</article>
-
-
-
-<article class="project green">
-    <p class="eyebrow">004 / Investment intelligence</p>
-    <div class="symbol">$</div>
-    <h3>The Alternative Portfolio</h3>
-    <p>
-        Would you be wealthier buying designer handbags
-        instead of stocks? Build your own basket of
-        alternative assets and compare the returns.
-    </p>
-    <a class="button" href="alternative-portfolio.html">
-        Build your portfolio &#8599;
-    </a>
-    <br>
-    <span class="status">Research prototype</span>
-</article>
-
-<article class="project purple">
-    <p class="eyebrow">005 / Daily games</p>
-    <div class="symbol">✦</div>
-    <h3>The Daily Five</h3>
-    <p>
-        Five games. Five minutes. Every day.
-        Challenge your intuition, creativity
-        and lateral thinking.
-    </p>
-    <a class="button" href="daily-five.html">
-        Play today's games &#8599;
-    </a>
-    <br>
-    <span class="status">Play now</span>
-</article>
-
-
-                
-<article class="project purple">
-    <p class="eyebrow">006 / Creative technology</p>
-    <div class="symbol">♫</div>
-    <h3>The Sound of New York</h3>
-    <p>
-        What would an entire city sound like
-        if its data became music?
-        Turn New York's daily activity into
-        your own musical composition.
-    </p>
-    <a class="button" href="sound-of-new-york.html">
-        Listen to the city &#8599;
-    </a>
-    <br>
-    <span class="status">Published</span>
-</article>
-
-
+                <article class="project peach">
+                    <p class="eyebrow">002 / Investigative data</p>
+                    <div class="symbol" aria-hidden="true">⌂</div>
+                    <h3>Apartment Autopsy</h3>
+                    <p class="project-description">What is your New York apartment hiding from you? Look up housing violations before signing your next lease.</p>
+                    <div class="project-actions">
+                        <a class="button" href="apartment-autopsy.html">Investigate a building <span aria-hidden="true">↗</span></a>
+                        <span class="status">Published</span>
+                    </div>
+                </article>
+                <article class="project cream">
+                    <p class="eyebrow">003 / Digital rights</p>
+                    <div class="symbol" aria-hidden="true">§</div>
+                    <h3>The Fine Print</h3>
+                    <p class="project-description">What did you actually agree to? Follow changes to technology companies' privacy policies and terms of service.</p>
+                    <div class="project-actions">
+                        <a class="button" href="the-fine-print.html">Explore policy changes <span aria-hidden="true">↗</span></a>
+                        <span class="status">Published</span>
+                    </div>
+                </article>
+                <article class="project green">
+                    <p class="eyebrow">004 / Investment intelligence</p>
+                    <div class="symbol" aria-hidden="true">$</div>
+                    <h3>The Alternative Portfolio</h3>
+                    <p class="project-description">Would you be wealthier buying designer handbags instead of stocks? Build a basket of alternative assets and compare the returns.</p>
+                    <div class="project-actions">
+                        <a class="button" href="alternative-portfolio.html">Build your portfolio <span aria-hidden="true">↗</span></a>
+                        <span class="status">Research prototype</span>
+                    </div>
+                </article>
+                <article class="project purple">
+                    <p class="eyebrow">005 / Daily games</p>
+                    <div class="symbol" aria-hidden="true">✦</div>
+                    <h3>The Daily Five</h3>
+                    <p class="project-description">Five games. Five minutes. Every day. A little challenge for your intuition, creativity and lateral thinking.</p>
+                    <div class="project-actions">
+                        <a class="button" href="daily-five.html">Play today's games <span aria-hidden="true">↗</span></a>
+                        <span class="status">Play now</span>
+                    </div>
+                </article>
+                <article class="project midnight">
+                    <p class="eyebrow">006 / Creative technology</p>
+                    <div class="symbol" aria-hidden="true">♫</div>
+                    <h3>The Sound of New York</h3>
+                    <p class="project-description">What would an entire city sound like if its data became music? Listen to New York through an original composition built from city data.</p>
+                    <div class="project-actions">
+                        <a class="button" href="sound-of-new-york.html">Listen to the city <span aria-hidden="true">↗</span></a>
+                        <span class="status">Published</span>
+                    </div>
+                </article>
             </div>
         </section>
-
-        <section id="about" class="about">
-            <p class="eyebrow">The human behind the experiments</p>
-
-            <h2>Professionally analytical.<br>
-                Naturally curious.</h2>
-
-            <p>
-                I've spent eight years working across banking,
-                business strategy, analytics and risk management.
-                I'm fascinated by how things work, why they work
-                and how they could work better.
-            </p>
-
-            <p>
-                Tinkering Everything is my space to explore those
-                questions, combining business experience with AI,
-                automation, data and a healthy amount of curiosity.
-            </p>
-
-            <a class="button" href="https://github.com/priyamano-11/TInkering-Everything">
-                Explore my GitHub &#8599;
-            </a>
+        <section id="about" class="about" aria-labelledby="about-title">
+            <p class="eyebrow">A little about the studio</p>
+            <h2 id="about-title">Curiosity, put to work.</h2>
+            <div class="about-copy">
+                <p>Data &amp; Detours is an independent digital experimentation studio exploring the intersection of business, data, technology and human curiosity.</p>
+                <p>I turn interesting questions into useful tools, interactive experiences and insights into the real world. It's a place to learn by building and see where a good question leads.</p>
+            </div>
         </section>
     </main>
-
-    <footer>
-        <span>TINKERING EVERYTHING / 2026</span>
-        <span>Human curiosity. Artificial intelligence.</span>
+    <footer class="site-footer">
+        <a class="footer-name" href="index.html">Data &amp; Detours.</a>
+        <span>Always a work in progress.</span>
+        <span>© 2026 Data &amp; Detours</span>
     </footer>
-
 </body>
 </html>
