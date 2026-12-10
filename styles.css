@@ -240,3 +240,14 @@ footer {
         padding: 55px 0;
     }
 }
+/* Experiment card layout */
+.project {
+    grid-column: auto;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* Keep button text readable */
+.project .button {
+    color: #202020;
+}
