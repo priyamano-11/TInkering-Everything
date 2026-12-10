@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/github/site-policy",
+  "policies": [
+    {
+      "id": "privacy",
+      "title": "General Privacy Statement",
+      "official_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "revision_date": "2026-04-27T17:35:30Z",
+      "previous_revision_date": "2026-03-02T17:18:08Z",
+      "revision": "166eb97e485b7de3cd5dbaf8c8d16e4310fda46c",
+      "previous_revision": "348ff86d6d73758f6c741d49a4c845354d9603d6",
+      "evidence_url": "https://github.com/github/site-policy/commit/166eb97e485b7de3cd5dbaf8c8d16e4310fda46c",
+      "current_url": "https://github.com/github/site-policy/blob/166eb97e485b7de3cd5dbaf8c8d16e4310fda46c/Policies/privacy-policies/github-general-privacy-statement.md",
+      "previous_url": "https://github.com/github/site-policy/blob/348ff86d6d73758f6c741d49a4c845354d9603d6/Policies/privacy-policies/github-general-privacy-statement.md",
+      "added_lines": 9,
+      "removed_lines": 16,
+      "topics": [
+        {
+          "topic": "AI training",
+          "added": 4,
+          "removed": 0
+        },
+        {
+          "topic": "Data retention",
+          "added": 1,
+          "removed": 1
+        },
+        {
+          "topic": "Third-party sharing",
+          "added": 1,
+          "removed": 1
+        },
+        {
+          "topic": "User rights",
+          "added": 0,
+          "removed": 1
+        }
+      ]
+    },
+    {
+      "id": "terms",
+      "title": "Terms of Service",
+      "official_url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+      "revision_date": "2026-04-27T17:35:30Z",
+      "previous_revision_date": "2026-03-02T17:18:08Z",
+      "revision": "166eb97e485b7de3cd5dbaf8c8d16e4310fda46c",
+      "previous_revision": "348ff86d6d73758f6c741d49a4c845354d9603d6",
+      "evidence_url": "https://github.com/github/site-policy/commit/166eb97e485b7de3cd5dbaf8c8d16e4310fda46c",
+      "current_url": "https://github.com/github/site-policy/blob/166eb97e485b7de3cd5dbaf8c8d16e4310fda46c/Policies/github-terms/github-terms-of-service.md",
+      "previous_url": "https://github.com/github/site-policy/blob/348ff86d6d73758f6c741d49a4c845354d9603d6/Policies/github-terms/github-terms-of-service.md",
+      "added_lines": 79,
+      "removed_lines": 48,
+      "topics": [
+        {
+          "topic": "AI training",
+          "added": 12,
+          "removed": 0
+        },
+        {
+          "topic": "Data retention",
+          "added": 1,
+          "removed": 3
+        },
+        {
+          "topic": "Third-party sharing",
+          "added": 15,
+          "removed": 7
+        },
+        {
+          "topic": "Intellectual property",
+          "added": 17,
+          "removed": 8
+        },
+        {
+          "topic": "User rights",
+          "added": 6,
+          "removed": 1
+        },
+        {
+          "topic": "Dispute resolution",
+          "added": 5,
+          "removed": 5
+        }
+      ]
+    }
+  ]
+}
