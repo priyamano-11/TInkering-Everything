@@ -1,0 +1,77 @@
+[
+  {
+    "name": "Jump",
+    "type": "AI-native",
+    "jobs": [
+      "Meetings",
+      "Onboarding",
+      "Growth",
+      "Integration"
+    ],
+    "pricing": "Meet $100/advisor/month list; $50 add-ons shown on partner page.",
+    "source": "jump"
+  },
+  {
+    "name": "Zocks",
+    "type": "AI-native",
+    "jobs": [
+      "Meetings",
+      "Onboarding",
+      "Integration"
+    ],
+    "pricing": "$67 / $117 / $184 per user/month annual billing; enterprise quote.",
+    "source": "zocks"
+  },
+  {
+    "name": "Wealthbox",
+    "type": "CRM",
+    "jobs": [
+      "CRM",
+      "Meetings"
+    ],
+    "pricing": "Tiered; confirm current plan and add-ons.",
+    "source": "wealthbox"
+  },
+  {
+    "name": "Orion",
+    "type": "Integrated platform",
+    "jobs": [
+      "Portfolio",
+      "Planning",
+      "Integration",
+      "Growth"
+    ],
+    "pricing": "Quote required.",
+    "source": "orion"
+  },
+  {
+    "name": "Advisor360°",
+    "type": "Integrated platform",
+    "jobs": [
+      "Integration",
+      "Onboarding"
+    ],
+    "pricing": "Quote required.",
+    "source": "advisor360"
+  },
+  {
+    "name": "Salesforce",
+    "type": "CRM",
+    "jobs": [
+      "CRM",
+      "Growth",
+      "Integration"
+    ],
+    "pricing": "Edition/configuration dependent.",
+    "source": "salesforce"
+  },
+  {
+    "name": "Altruist / Hazel",
+    "type": "Custody-led",
+    "jobs": [
+      "Planning"
+    ],
+    "pricing": "Verify product-specific pricing.",
+    "source": "hazel"
+  }
+]
