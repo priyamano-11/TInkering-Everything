@@ -1,0 +1,30 @@
+name: Refresh public signal candidates
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 13 * * 1'
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wealth-growth-engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Scan configured feeds
+        run: |
+          INPUT=data/seed.json
+          if [ -f data/refresh.json ]; then INPUT=data/refresh.json; fi
+          python scripts/scan_signals.py --input "$INPUT" --output data/refresh.json
+      - name: Commit candidates
+        run: |
+          git config user.name 'wealth-radar-bot'
+          git config user.email 'wealth-radar-bot@users.noreply.github.com'
+          git add data/refresh.json
+          git diff --cached --quiet || git commit -m 'Refresh signal candidates'
+          git push

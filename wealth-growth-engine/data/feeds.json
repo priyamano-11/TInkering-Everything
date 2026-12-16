@@ -1,0 +1,23 @@
+[
+  {
+    "url": "https://news.google.com/rss/search?q=Wealthspire+Advisors&hl=en-US&gl=US&ceid=US:en",
+    "account_id": "wealthspire-advisors",
+    "aliases": [
+      "Wealthspire"
+    ]
+  },
+  {
+    "url": "https://news.google.com/rss/search?q=Mercer+Advisors&hl=en-US&gl=US&ceid=US:en",
+    "account_id": "mercer-advisors",
+    "aliases": [
+      "Mercer Advisors"
+    ]
+  },
+  {
+    "url": "https://news.google.com/rss/search?q=Modera+Wealth+Management&hl=en-US&gl=US&ceid=US:en",
+    "account_id": "modera-wealth-management",
+    "aliases": [
+      "Modera Wealth"
+    ]
+  }
+]
