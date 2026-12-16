@@ -1,0 +1,29 @@
+[
+  {
+    "firm": "ria-08",
+    "date": "2026-10-01",
+    "type": "Acquisition",
+    "fact": "Three mergers announced, adding approximately $2.1B in AUM.",
+    "hypothesis": "Integration may create demand for common workflows.",
+    "next": "Verify integration model and existing technology.",
+    "source": "cerity"
+  },
+  {
+    "firm": "ria-10",
+    "date": "2026-08-31",
+    "type": "Acquisition",
+    "fact": "Arbor Capital advisory business acquisition closed; expands into Alaska.",
+    "hypothesis": "Distributed teams may benefit from standardized workflows.",
+    "next": "Map central versus local purchasing authority.",
+    "source": "enhancement"
+  },
+  {
+    "firm": "ria-12",
+    "date": "2026-04",
+    "type": "Acquisition",
+    "fact": "Charter Oak acquisition announced; acquired firm managed over $1.5B.",
+    "hypothesis": "Onboarding and operational integration may be relevant.",
+    "next": "Confirm integration priorities and current technology.",
+    "source": "mercer"
+  }
+]

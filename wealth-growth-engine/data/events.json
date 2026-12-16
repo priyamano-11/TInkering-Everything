@@ -1,0 +1,35 @@
+[
+  {
+    "id": "fp",
+    "name": "Future Proof Citywide",
+    "date": "2027 · confirm organizer dates",
+    "place": "Miami Beach, FL",
+    "source": "future",
+    "theme": "Wealth leadership and growth",
+    "cost": 24000,
+    "meetings": 12,
+    "days": 4
+  },
+  {
+    "id": "t3",
+    "name": "T3 Technology Conference",
+    "date": "2027 · confirm organizer dates",
+    "place": "Las Vegas, NV",
+    "source": "t3",
+    "theme": "AI and technology decision-makers",
+    "cost": 18000,
+    "meetings": 10,
+    "days": 4
+  },
+  {
+    "id": "roundtable",
+    "name": "Proposed CEO roundtable",
+    "date": "Q1 2027 · TBD",
+    "place": "New York, NY",
+    "source": null,
+    "theme": "Advisor capacity and responsible AI",
+    "cost": 12000,
+    "meetings": 8,
+    "days": 1
+  }
+]

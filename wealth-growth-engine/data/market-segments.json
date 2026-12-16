@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Under $100M",
+    "count": 559,
+    "assets": 0.2,
+    "growth": -3.8,
+    "median": 1
+  },
+  {
+    "name": "$100–250M",
+    "count": 3209,
+    "assets": 5.3,
+    "growth": 12.9,
+    "median": 2
+  },
+  {
+    "name": "$250–500M",
+    "count": 2020,
+    "assets": 7.1,
+    "growth": 30.2,
+    "median": 4
+  },
+  {
+    "name": "$500M–1B",
+    "count": 1306,
+    "assets": 9.1,
+    "growth": 44.5,
+    "median": 6
+  },
+  {
+    "name": "$1–5B",
+    "count": 1086,
+    "assets": 21.2,
+    "growth": 57.2,
+    "median": 11
+  },
+  {
+    "name": "$5–10B",
+    "count": 127,
+    "assets": 8.9,
+    "growth": 86.8,
+    "median": 34
+  },
+  {
+    "name": "$10B+",
+    "count": 109,
+    "assets": 48.1,
+    "growth": 127.1,
+    "median": 99
+  }
+]

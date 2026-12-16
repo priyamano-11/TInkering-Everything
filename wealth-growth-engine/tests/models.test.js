@@ -1,0 +1,12 @@
+'use strict';const assert=require('node:assert/strict'),M=require('../models/core.js');
+const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-6,`${a} != ${b}`);
+const t=M.tam({s1:11,s2:34,s3:99,price:1200,fit:50,wins:15,retention:100,rollout:75});assert.equal(t.totalSeats,27055);assert.equal(t.tam,32466000);assert.ok(t.som<=t.sam);
+const p=M.pnl({aum:2000,fee:70,staff:6.5,tech:.7,other:2.8,shock:0});close(p.profit,4000000);
+const s=M.score({fit:"3",commercial:"3",timing:"4",feasibility:"unknown"});close(s.lower,66.25);close(s.upper,86.25);assert.equal(s.coverage,80);
+const r=M.roi({users:100,rollout:80,adoption:75,hours:4,weeks:46,rate:100,realization:50,price:1200,implementation:30000,admin:0});assert.equal(r.hours,11040);assert.equal(r.value,552000);assert.equal(r.cost,126000);
+const f=M.funnel({target:3000000,acv:100000,win:25,qualify:40,meeting:20});assert.equal(f.accounts,1500);
+const fin=M.financial({opening:1000000,acv:100000,y1:15,y2:25,y3:40,grr:90,expansion:15,gm:75,cac:60000,opex:2000000,growth:25});close(fin.rows[0].end,2550000);assert.ok(fin.exit>9000000);close(fin.payback,9.6);
+const u=M.unit({price:100,workflows:150,unitCost:.08,delivery:15});close(u.margin,.73);assert.equal(u.max,187);
+assert.equal(M.payback(60000,100000,75),9.6);
+const a=M.allocation({budget:100000,acv:100000,margin:75,w0:100,w1:0,w2:0,w3:0,c0:5000,c1:2500,c2:3500,c3:2000,r0:25,r1:15,r2:35,r3:10,cap0:10,cap1:100,cap2:100,cap3:100});assert.equal(a.spend,50000);assert.equal(a.unspent,50000);assert.equal(a.wins,2.5);
+console.log('Core model assertions passed');
