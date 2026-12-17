@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Costco Experiment | Data &amp; Detours</title>
+<title>The Costco Pricing Experiment | Data &amp; Detours</title>
 <style>
 
 :root { --paper: #f5f2e8; --ink: #202020; --blue: #485696; --pale: #e5eaf5; --line: #a6afc3; --accent: #e1ec70; }
@@ -44,30 +44,106 @@ main > section:not(.hero):not(.panel) { border-top: 1px solid #a6a397; padding: 
 table { width: 100%; border-collapse: collapse; } th, td { text-align: left; padding: 11px 4px; border-bottom: 1px solid #b9b5aa; } td { text-align: right; font-variant-numeric: tabular-nums; } th { font-weight: 500; }
 .note { font-size: 13px; color: #454545; } footer { border-top: 1px solid; font-size: 12px; }
 @media (max-width: 680px) { main,header,footer { padding: 20px; } header { flex-wrap: wrap; } .metrics { grid-template-columns: 1fr; } .panel { padding: 18px; } .hero { padding: 20px 0; } }
+
+.scenario-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.scenario-tabs button{background:transparent;border:1px solid var(--blue);color:var(--blue);border-radius:6px;min-height:42px}
+.scenario-tabs button[aria-pressed=true]{background:var(--blue);color:white}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0 12px}
+.metric{border-radius:8px;padding:13px}
+.metric strong{font-size:clamp(20px,2.5vw,30px)}
+.panel .scenario-note{font-size:13px;margin:8px 0 0;color:#454545}
+.discount-label{margin:14px 0 8px}
+.comparison{margin:12px 0 16px;display:grid;gap:7px}
+.compare-row{display:grid;grid-template-columns:100px minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px;font-weight:700}
+.compare-row>strong{text-align:right;font-variant-numeric:tabular-nums}
+.compare-row .track{margin:0;height:10px}
+.compare-row:first-child .bar{background:#8994af}
+#bar{background:var(--blue)}
+#insight{min-height:0;margin:12px 0}
+.actions button{border-radius:6px}
+@media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:400px){.metric{padding:10px}.compare-row{grid-template-columns:76px minmax(0,1fr) 78px;gap:5px}.scenario-tabs{display:grid;grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="theme.css?v=20261217-layout"></head>
 <body class="project-page">
 <header class="dd-header"><a class="dd-brand" href="index.html"><span class="dd-mark" aria-hidden="true">K.</span>Kavipriya Manokaran</a><a class="dd-home" href="index.html#explorations">← Back to portfolio</a></header>
 <main>
-<section class="hero"><p class="eyebrow">Corporate rabbit holes / pricing economics</p><h1>How much cheaper could Costco be?</h1><p class="lead">Imagine Costco cuts every merchandise price. How far could it go before its operating profit disappears?</p><p>Using the company's latest successfully imported annual results, we can stress-test its pricing model. This is a hypothetical experiment, not a prediction of Costco's pricing decisions.</p></section>
-<p class="note" id="data-status" role="status">Loading annual financial data…</p><section class="panel"><p class="eyebrow">The pricing experiment</p><h2>You're in charge of pricing.</h2><label class="discount-label" for="discount">Across-the-board reduction in net sales prices: <strong id="pct">2.00%</strong></label><input type="range" id="discount" min="0" max="12" step="0.01" value="2" disabled><div class="scale"><span>0%</span><span>12%</span></div><div class="metrics" aria-live="polite"><div class="metric"><small>Annual operating profit / loss</small><strong id="profit">—</strong></div><div class="metric"><small>Annual customer savings</small><strong id="savings">—</strong></div><div class="metric"><small>A hypothetical $200 basket</small><strong id="basket">—</strong></div></div><p id="insight" role="status"></p><span class="track-label">Operating profit remaining (relative to reported profit)</span><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><div class="actions"><button id="break-even" type="button" disabled>Try approximate break-even discount</button><button class="secondary" id="reset" type="button" disabled>Reset to 0%</button></div></section>
+<section class="hero"><p class="eyebrow">Corporate rabbit holes / pricing economics</p><h1>How much room does Costco have on pricing?</h1><p class="lead">Could Costco make shopping cheaper and still turn a profit? What would it take to earn a higher operating margin?</p><p>Explore the trade-off between affordability and profitability, using Costco’s reported annual financial results. These are hypothetical scenarios, not forecasts.</p></section>
+<p class="note" id="data-status" role="status">Loading annual financial data…</p>
+<section class="panel" aria-labelledby="experiment-title"><p class="eyebrow">The pricing experiment</p><h2 id="experiment-title">You're in charge of pricing.</h2>
+<div class="scenario-tabs" role="group" aria-label="Pricing scenario"><button type="button" id="cut-mode" aria-pressed="true" disabled>Reduce prices</button><button type="button" id="margin-mode" aria-pressed="false" disabled>Increase operating margin</button></div>
+<label class="discount-label" for="discount"><span id="slider-label">Across-the-board merchandise price reduction</span><strong id="pct">2.00%</strong></label>
+<input type="range" id="discount" min="0" max="12" step="0.01" value="2" disabled>
+<div class="scale"><span id="scale-start">0%</span><span id="scale-end">12%</span></div>
+<p class="scenario-note" id="scenario-note">Hold sales volume, costs and membership revenue constant.</p>
+<div class="metrics" aria-live="polite">
+<div class="metric"><small>Annual operating profit / loss</small><strong id="profit">—</strong></div>
+<div class="metric"><small>Operating margin</small><strong id="modeled-margin">—</strong></div>
+<div class="metric"><small id="customer-label">Annual customer savings</small><strong id="savings">—</strong></div>
+<div class="metric"><small>A hypothetical $200 basket</small><strong id="basket">—</strong></div></div>
+<p id="insight" role="status"></p>
+<span class="track-label">Operating profit comparison</span><div class="comparison">
+<div class="compare-row"><span>Reported</span><div class="track" aria-hidden="true"><div class="bar" id="base-bar"></div></div><strong id="base-value">—</strong></div>
+<div class="compare-row"><span>Modeled</span><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><strong id="modeled-value">—</strong></div></div>
+<div class="actions"><button id="break-even" type="button" disabled>Try approximate break-even discount</button><button class="secondary" id="reset" type="button" disabled>Reset to reported results</button></div></section>
 <section><h2>The evidence.</h2><p id="period">Waiting for annual data. All figures in US dollars.</p><table><tbody><tr><th scope="row">Total revenue</th><td id="total">—</td></tr><tr><th scope="row">Net sales</th><td id="sales">—</td></tr><tr><th scope="row">Membership fees</th><td id="fees">—</td></tr><tr><th scope="row">Operating income</th><td id="income">—</td></tr><tr><th scope="row">Operating margin (total revenue)</th><td id="margin">—</td></tr></tbody></table><p>At unchanged volume and costs, the theoretical operating break-even price reduction is <strong id="breakeven">—</strong>.</p><p>That is not the same as a sustainable long-term discount: a company also needs to finance investment, service debt and absorb unexpected costs.</p></section>
-<section><h2>Method &amp; sources.</h2><p>Annual modeled operating income = reported operating income − (net sales × discount rate). Annual customer savings = net sales × discount rate. All prices, sales volumes, membership revenue and costs other than the specified price reduction are held constant. The model uses consolidated net sales, including non-grocery merchandise and gasoline, and is not a grocery-only analysis. It ignores changes in demand, taxes, interest, membership behavior and supplier terms. The $200 basket is illustrative, not observed pricing.</p><p class="note">Source: <a id="filing" href="https://www.sec.gov/edgar/search/">Costco annual Form 10-K</a> and <a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json">SEC Company Facts</a>. The webpage reads a locally generated JSON snapshot; it does not call the SEC directly. Data changes when the Python script runs successfully and the new file is published.</p></section>
+<section><h2>Method &amp; sources.</h2><p><strong>Price reduction:</strong> modeled operating income = reported operating income − (net sales × discount rate). Customer savings equal the lost sales revenue.</p><p><strong>Higher operating margin:</strong> the target is the reported operating margin plus the selected percentage-point increase. Additional net sales required = (target margin × reported total revenue − reported operating income) ÷ (1 − target margin). The implied merchandise price increase divides that amount by reported net sales. Added revenue flows through to operating income.</p><p>Both scenarios assume unchanged volumes, costs, membership revenue and product mix. The model uses consolidated net sales, including non-grocery merchandise and gasoline, and is not a grocery-only analysis. It ignores changes in demand, taxes, interest, membership behavior and supplier terms. The $200 basket is illustrative, not observed pricing. A higher operating margin could also come from cost efficiencies or changes in product mix; this model isolates pricing.</p><p class="note">Source: <a id="filing" href="https://www.sec.gov/edgar/search/">Costco annual Form 10-K</a> and <a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json">SEC Company Facts</a>. The webpage reads a locally generated JSON snapshot; it does not call the SEC directly. Data changes when the Python script runs successfully and the new file is published.</p></section>
 </main><footer class="dd-footer"><span>Data &amp; Detours · By Kavipriya Manokaran</span><a class="dd-home" href="index.html">Portfolio home ↗</a></footer>
 <script>
 const el = id => document.getElementById(id);
-let netSales, operatingIncome;
-const discount = el('discount');
-function dollarsB(n, digits=2) { return `${n < 0 ? '−' : ''}$${Math.abs(n).toFixed(digits)}bn`; }
+let netSales, operatingIncome, totalRevenue, baseMargin, mode = 'cut', ready = false;
+const discount = el('discount'), saved = {cut:2, margin:1};
+function dollarsB(n, digits=2) { return (n < 0 ? '−' : '')+'$'+Math.abs(n).toFixed(digits)+'bn'; }
+function percent(n) { return n.toFixed(2)+'%'; }
+function scenario(mode, amount) {
+  if (mode === 'cut') return -netSales*amount/100;
+  const target = baseMargin+amount/100;
+  return amount === 0 ? 0 : (target*totalRevenue-operatingIncome)/(1-target);
+}
 function update() {
-  const d = Number(discount.value), s = netSales*d/100, p = operatingIncome-s;
-  el('pct').textContent = d.toFixed(2)+'%';
+  if (!ready) return;
+  const amount = Number(discount.value), change = scenario(mode,amount), p = operatingIncome+change, revenue = totalRevenue+change;
+  const priceChange = change/netSales*100, modeledMargin = 100*p/revenue;
+  if (mode === 'cut') {
+    el('pct').textContent = percent(amount);
+    el('insight').textContent = p < -1e-8 ? 'At this discount, the model shows an operating loss.' : operatingIncome > 0 ? 'At this discount, Costco retains '+(100*Math.max(0,p)/operatingIncome).toFixed(1)+'% of its reported operating profit.' : 'The company reports no positive operating profit in this period.';
+  } else {
+    el('pct').textContent = '+'+amount.toFixed(2)+' pp → '+percent(modeledMargin);
+    el('insight').textContent = amount === 0 ? 'The model matches reported results.' : 'Reaching this margin through pricing alone implies a '+percent(priceChange)+' merchandise price increase and '+dollarsB(change)+' in additional annual operating income.';
+  }
+  discount.setAttribute('aria-valuetext',mode === 'cut' ? percent(amount)+' price reduction' : amount.toFixed(2)+' percentage-point increase; target operating margin '+percent(modeledMargin));
   el('profit').textContent = dollarsB(p);
-  el('profit').classList.toggle('loss', p < 0);
-  el('savings').textContent = dollarsB(s);
-  el('basket').textContent = '$'+(200*(1-d/100)).toFixed(2);
-  el('bar').style.width = operatingIncome > 0 ? Math.min(100,Math.max(0,p/operatingIncome*100))+'%' : '0%';
-  el('insight').textContent = p < 0 ? 'At this discount, the model shows an operating loss.' : operatingIncome > 0 ? `At this discount, Costco retains ${(100*p/operatingIncome).toFixed(1)}% of its reported operating profit.` : 'The company reports no positive operating profit in this period.';
+  el('profit').classList.toggle('loss',p < -1e-8);
+  el('modeled-margin').textContent = percent(modeledMargin);
+  el('modeled-margin').classList.toggle('loss',modeledMargin < -1e-8);
+  el('savings').textContent = dollarsB(Math.abs(change));
+  el('basket').textContent = '$'+(200*(1+priceChange/100)).toFixed(2);
+  const maxProfit = Math.max(0,operatingIncome,p) || 1;
+  el('base-bar').style.width = Math.max(0,operatingIncome)/maxProfit*100+'%';
+  el('bar').style.width = Math.max(0,p)/maxProfit*100+'%';
+  el('base-value').textContent = dollarsB(operatingIncome);
+  el('modeled-value').textContent = dollarsB(p);
+  el('modeled-value').classList.toggle('loss', p < -1e-8);
+}
+function configureMode(next) {
+  if (!ready) return;
+  saved[mode] = Number(discount.value);
+  mode = next;
+  const higher = mode === 'margin';
+  el('cut-mode').setAttribute('aria-pressed',String(!higher));
+  el('margin-mode').setAttribute('aria-pressed',String(higher));
+  el('slider-label').textContent = higher ? 'Target operating margin uplift' : 'Across-the-board merchandise price reduction';
+  discount.max = higher ? 3 : 12;
+  discount.step = higher ? 0.05 : 0.01;
+  discount.value = saved[mode];
+  el('scale-start').textContent = higher ? '0 pp' : '0%';
+  el('scale-end').textContent = higher ? '+3 pp' : '12%';
+  el('scenario-note').textContent = higher ? 'Reported operating margin: '+percent(100*baseMargin)+'. Increase by percentage points (pp), assuming higher merchandise prices and unchanged volumes and costs.' : 'Hold sales volume, costs and membership revenue constant.';
+  el('customer-label').textContent = higher ? 'Additional annual customer spend' : 'Annual customer savings';
+  const threshold = 100*operatingIncome/netSales;
+  el('break-even').textContent = higher ? 'Try +1 percentage point' : 'Try approximate break-even discount';
+  el('break-even').disabled = !higher && !(threshold > 0 && threshold <= Number(discount.max));
+  update();
 }
 async function loadData() {
   try {
@@ -75,27 +151,30 @@ async function loadData() {
     if (!response.ok) throw new Error('Could not load JSON');
     const data = await response.json();
     const numbers = [data.total_revenue,data.net_sales,data.membership_fees,data.operating_income];
-    if (!numbers.every(Number.isFinite) || data.total_revenue <= 0 || data.net_sales <= 0 || data.membership_fees < 0 || Math.abs(data.net_sales+data.membership_fees-data.total_revenue)>1000000 || !/^\d{4}-\d{2}-\d{2}$/.test(data.period_end) || !/^\d{4}-\d{2}-\d{2}$/.test(data.filing_date)) throw new Error('Incomplete or inconsistent annual data');
-    netSales = data.net_sales/1e9; operatingIncome = data.operating_income/1e9;
-    el('period').textContent = `Fiscal year ended ${data.period_end}. Filed ${data.filing_date}. All figures in US dollars.`;
-    el('total').textContent = dollarsB(data.total_revenue/1e9,3);
+    if (!numbers.every(Number.isFinite) || data.total_revenue <= 0 || data.net_sales <= 0 || data.membership_fees < 0 || data.operating_income/data.total_revenue >= .97 || Math.abs(data.net_sales+data.membership_fees-data.total_revenue)>1000000 || !/^\d{4}-\d{2}-\d{2}$/.test(data.period_end) || !/^\d{4}-\d{2}-\d{2}$/.test(data.filing_date)) throw new Error('Incomplete or inconsistent annual data');
+    netSales = data.net_sales/1e9; operatingIncome = data.operating_income/1e9; totalRevenue = data.total_revenue/1e9; baseMargin = operatingIncome/totalRevenue;
+    el('period').textContent = 'Fiscal year ended '+data.period_end+'. Filed '+data.filing_date+'. All figures in US dollars.';
+    el('total').textContent = dollarsB(totalRevenue,3);
     el('sales').textContent = dollarsB(netSales,3);
     el('fees').textContent = dollarsB(data.membership_fees/1e9,3);
     el('income').textContent = dollarsB(operatingIncome,3);
-    el('margin').textContent = (100*data.operating_income/data.total_revenue).toFixed(2)+'%';
-    el('breakeven').textContent = operatingIncome > 0 ? (100*operatingIncome/netSales).toFixed(2)+'%' : '0% (no positive operating profit)';
+    el('margin').textContent = percent(100*baseMargin);
+    el('breakeven').textContent = operatingIncome > 0 ? percent(100*operatingIncome/netSales) : '0% (no positive operating profit)';
     if (typeof data.filing_url==='string' && data.filing_url.startsWith('https://www.sec.gov/Archives/edgar/data/909832/')) el('filing').href = data.filing_url;
-    el('data-status').textContent = `SEC annual data loaded • Filing date: ${data.filing_date}`;
-    discount.disabled = false; el('reset').disabled = false; const threshold = 100*operatingIncome/netSales; el('break-even').disabled = !(threshold > 0 && threshold <= Number(discount.max)); update();
+    el('data-status').textContent = 'SEC annual data loaded • Filing date: '+data.filing_date;
+    ready = true; discount.disabled = false; el('reset').disabled = false; el('cut-mode').disabled = false; el('margin-mode').disabled = false;
+    configureMode('cut');
   } catch(error) {
     el('data-status').classList.add('error');
-    el('data-status').textContent = 'Data unavailable. Run the updated fetch_costco.py and open this page through Live Server.';
+    el('data-status').textContent = 'Annual financial data is unavailable. Please try again later.';
     el('insight').textContent = 'Calculator disabled until validated financial data is loaded.';
     console.error(error);
   }
 }
 discount.addEventListener('input', update);
+el('cut-mode').addEventListener('click',()=>configureMode('cut'));
+el('margin-mode').addEventListener('click',()=>configureMode('margin'));
 el('reset').addEventListener('click',()=>{discount.value=0;update()});
-el('break-even').addEventListener('click',()=>{discount.value=(100*operatingIncome/netSales).toFixed(2);update()});
+el('break-even').addEventListener('click',()=>{discount.value=mode==='margin' ? 1 : (100*operatingIncome/netSales).toFixed(2);update()});
 loadData();
 </script></body></html>

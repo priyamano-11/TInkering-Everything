@@ -75,3 +75,11 @@ h1 em{font-style:italic;color:var(--dd-blue)}
 #work .featured{border-color:#a8aec9}#work .project-link{color:white;background:var(--dd-blue);padding:8px 12px;border-radius:6px;min-height:36px}#work .project-link:hover{background:#374480;text-decoration:none}#creative .featured{grid-template-columns:minmax(0,1fr) minmax(100px,.46fr)}#creative .project-info h3{font-size:23px}#creative .project-info{padding-top:13px;padding-bottom:13px}@media(max-width:360px){#creative .featured{grid-template-columns:1fr}}
 
 @media(min-width:561px) and (max-width:850px){#creative .featured{grid-template-columns:1fr}}
+
+/* Friendly, non-portrait illustration keeps the introduction personal. */
+.hero-kicker{display:flex;align-items:center;gap:9px;margin-bottom:8px}
+.hero-kicker .eyebrow{margin:0}
+.hero-face{position:relative;display:block;flex:none;width:34px;height:34px;border:1px solid #b9bc91;border-radius:50%;background:var(--dd-lime);transform:rotate(-9deg)}
+.hero-face i{position:absolute;width:4px;height:5px;background:var(--dd-ink);border-radius:50%;top:10px}
+.hero-face i:first-child{left:9px}.hero-face i:nth-child(2){right:9px}
+.hero-face b{position:absolute;left:9px;right:9px;top:15px;height:9px;border:1.8px solid var(--dd-ink);border-top:0;border-radius:0 0 12px 12px}
