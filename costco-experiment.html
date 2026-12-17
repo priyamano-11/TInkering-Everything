@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Costco Experiment | Tinkering Everything</title>
+<title>The Costco Experiment | Data &amp; Detours</title>
 <style>
 
 :root { --paper: #f5f2e8; --ink: #202020; --blue: #485696; --pale: #e5eaf5; --line: #a6afc3; --accent: #e1ec70; }
@@ -45,15 +45,15 @@ table { width: 100%; border-collapse: collapse; } th, td { text-align: left; pad
 .note { font-size: 13px; color: #454545; } footer { border-top: 1px solid; font-size: 12px; }
 @media (max-width: 680px) { main,header,footer { padding: 20px; } header { flex-wrap: wrap; } .metrics { grid-template-columns: 1fr; } .panel { padding: 18px; } .hero { padding: 20px 0; } }
 </style>
-</head>
-<body>
-<header><a href="index.html">tinkering everything.</a><span class="eyebrow">Investigation 001</span></header>
+<link rel="stylesheet" href="theme.css"></head>
+<body class="project-page">
+<header class="dd-header"><a class="dd-brand" href="index.html"><span class="dd-mark" aria-hidden="true">K.</span>Kavipriya Manokaran</a><a class="dd-home" href="index.html#explorations">← Back to portfolio</a></header>
 <main>
 <section class="hero"><p class="eyebrow">Corporate rabbit holes / pricing economics</p><h1>How much cheaper could Costco be?</h1><p class="lead">Imagine Costco cuts every merchandise price. How far could it go before its operating profit disappears?</p><p>Using the company's latest successfully imported annual results, we can stress-test its pricing model. This is a hypothetical experiment, not a prediction of Costco's pricing decisions.</p></section>
 <p class="note" id="data-status" role="status">Loading annual financial data…</p><section class="panel"><p class="eyebrow">The pricing experiment</p><h2>You're in charge of pricing.</h2><label class="discount-label" for="discount">Across-the-board reduction in net sales prices: <strong id="pct">2.00%</strong></label><input type="range" id="discount" min="0" max="12" step="0.01" value="2" disabled><div class="scale"><span>0%</span><span>12%</span></div><div class="metrics" aria-live="polite"><div class="metric"><small>Annual operating profit / loss</small><strong id="profit">—</strong></div><div class="metric"><small>Annual customer savings</small><strong id="savings">—</strong></div><div class="metric"><small>A hypothetical $200 basket</small><strong id="basket">—</strong></div></div><p id="insight" role="status"></p><span class="track-label">Operating profit remaining (relative to reported profit)</span><div class="track" aria-hidden="true"><div class="bar" id="bar"></div></div><div class="actions"><button id="break-even" type="button" disabled>Try approximate break-even discount</button><button class="secondary" id="reset" type="button" disabled>Reset to 0%</button></div></section>
 <section><h2>The evidence.</h2><p id="period">Waiting for annual data. All figures in US dollars.</p><table><tbody><tr><th scope="row">Total revenue</th><td id="total">—</td></tr><tr><th scope="row">Net sales</th><td id="sales">—</td></tr><tr><th scope="row">Membership fees</th><td id="fees">—</td></tr><tr><th scope="row">Operating income</th><td id="income">—</td></tr><tr><th scope="row">Operating margin (total revenue)</th><td id="margin">—</td></tr></tbody></table><p>At unchanged volume and costs, the theoretical operating break-even price reduction is <strong id="breakeven">—</strong>.</p><p>That is not the same as a sustainable long-term discount: a company also needs to finance investment, service debt and absorb unexpected costs.</p></section>
 <section><h2>Method &amp; sources.</h2><p>Annual modeled operating income = reported operating income − (net sales × discount rate). Annual customer savings = net sales × discount rate. All prices, sales volumes, membership revenue and costs other than the specified price reduction are held constant. The model uses consolidated net sales, including non-grocery merchandise and gasoline, and is not a grocery-only analysis. It ignores changes in demand, taxes, interest, membership behavior and supplier terms. The $200 basket is illustrative, not observed pricing.</p><p class="note">Source: <a id="filing" href="https://www.sec.gov/edgar/search/">Costco annual Form 10-K</a> and <a href="https://data.sec.gov/api/xbrl/companyfacts/CIK0000909832.json">SEC Company Facts</a>. The webpage reads a locally generated JSON snapshot; it does not call the SEC directly. Data changes when the Python script runs successfully and the new file is published.</p></section>
-</main><footer> TINKERING EVERYTHING / 2026</footer>
+</main><footer class="dd-footer"><span>Data &amp; Detours · By Kavipriya Manokaran</span><a class="dd-home" href="index.html">Portfolio home ↗</a></footer>
 <script>
 const el = id => document.getElementById(id);
 let netSales, operatingIncome;
