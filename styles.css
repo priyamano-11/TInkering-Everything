@@ -1,4 +1,4 @@
-@import url("theme.css");
+@import url("theme.css?v=20261217-layout");
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--dd-paper);color:var(--dd-ink);font:16px/1.55 var(--dd-sans)}
 a{color:inherit;text-decoration:none}
